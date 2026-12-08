@@ -132,7 +132,7 @@ T.en = {
     steps: ["Open", "Ask", "Pitch", "Offer", "Objections", "Close", "Follow up", "After the sale"],
     h: { who: "Who you are talking to:", open: "1. Open", ask: "2. Ask", pitch: "3. Pitch", offer: "4. Offer", obj: "5. Handle objections", close: "6. Close", follow: "7. Follow-up message", after: "8. After the sale", rules: "Golden rules" },
     copy: "Copy", copied: "Copied",
-    footer: "Translations are drafts. Have a native speaker check them before you use them with customers.",
+    footer: "",
     ph: { NAME: "[your name]", CODE: "[your code]", PRICE: "[price]", LINK: "[demo link]", COACH: "[price]", ORDER: "[order link]" },
     tracks: { curriculum: "International curriculum", baccalaureate: "Egyptian Baccalaureate", professional: "Professional (English at work)" },
     aud: { parents: "Parents", teachers: "Teachers and schools", students: "Students (16+)", jobseekers: "Job seekers", remote: "Remote and hybrid workers", tech: "IT and tech", admin: "Administrative and office", service: "Customer service and sales", managers: "Managers and team leaders" },
@@ -351,7 +351,7 @@ T.ar = {
     steps: ["افتح", "اسأل", "قدّم", "العرض", "الاعتراضات", "أغلق", "تابع", "بعد البيع"],
     h: { who: "مع من تتحدث:", open: "1. بداية المحادثة", ask: "2. اطرح الأسئلة", pitch: "3. قدّم الفوائد", offer: "4. العرض والسعر", obj: "5. التعامل مع الاعتراضات", close: "6. إغلاق البيع", follow: "7. رسالة المتابعة", after: "8. بعد البيع", rules: "قواعد ذهبية" },
     copy: "نسخ", copied: "تم النسخ",
-    footer: "الترجمات مسودات. اطلب من متحدث أصلي مراجعتها قبل استخدامها مع العملاء.",
+    footer: "",
     ph: { NAME: "[اسمك]", CODE: "[كودك]", PRICE: "[السعر]", LINK: "[رابط النسخة التجريبية]", COACH: "[السعر]", ORDER: "[رابط الطلب]" },
     tracks: { curriculum: "المناهج الدولية", baccalaureate: "البكالوريا المصرية", professional: "المهني (إنجليزي للعمل)" },
     aud: { parents: "أولياء الأمور", teachers: "المعلمون والمدارس", students: "الطلاب (16 سنة فأكثر)", jobseekers: "الباحثون عن عمل", remote: "العاملون عن بُعد أو بنظام هجين", tech: "التقنية وتكنولوجيا المعلومات", admin: "الإداريون وموظفو المكاتب", service: "خدمة العملاء والمبيعات", managers: "المديرون وقادة الفرق" },
@@ -570,7 +570,7 @@ T.es = {
     steps: ["Abrir", "Preguntar", "Presentar", "Oferta", "Objeciones", "Cerrar", "Seguimiento", "Posventa"],
     h: { who: "Con quién habla:", open: "1. Abrir", ask: "2. Preguntar", pitch: "3. Presentar", offer: "4. Oferta", obj: "5. Manejar objeciones", close: "6. Cerrar", follow: "7. Mensaje de seguimiento", after: "8. Después de la venta", rules: "Reglas de oro" },
     copy: "Copiar", copied: "Copiado",
-    footer: "Las traducciones son borradores. Pida a un hablante nativo que las revise antes de usarlas con clientes.",
+    footer: "",
     ph: { NAME: "[su nombre]", CODE: "[su código]", PRICE: "[precio]", LINK: "[enlace de la demo]", COACH: "[precio]", ORDER: "[enlace de pedido]" },
     tracks: { curriculum: "Currículo internacional", baccalaureate: "Bachillerato egipcio", professional: "Profesional (inglés para el trabajo)" },
     aud: { parents: "Padres", teachers: "Docentes y colegios", students: "Estudiantes (16+)", jobseekers: "Personas que buscan empleo", remote: "Trabajo remoto e híbrido", tech: "TI y tecnología", admin: "Administración y oficina", service: "Atención al cliente y ventas", managers: "Gerentes y líderes de equipo" },
@@ -789,7 +789,7 @@ T.fr = {
     steps: ["Ouvrir", "Questionner", "Présenter", "Offre", "Objections", "Conclure", "Suivi", "Après la vente"],
     h: { who: "À qui vous parlez :", open: "1. Ouvrir", ask: "2. Questionner", pitch: "3. Présenter", offer: "4. L'offre", obj: "5. Répondre aux objections", close: "6. Conclure", follow: "7. Message de suivi", after: "8. Après la vente", rules: "Règles d'or" },
     copy: "Copier", copied: "Copié",
-    footer: "Les traductions sont des brouillons. Faites-les relire par un locuteur natif avant de les utiliser avec des clients.",
+    footer: "",
     ph: { NAME: "[votre nom]", CODE: "[votre code]", PRICE: "[prix]", LINK: "[lien de la démo]", COACH: "[prix]", ORDER: "[lien de commande]" },
     tracks: { curriculum: "Programme international", baccalaureate: "Baccalauréat égyptien", professional: "Professionnel (anglais au travail)" },
     aud: { parents: "Parents", teachers: "Enseignants et écoles", students: "Élèves (16 ans et plus)", jobseekers: "Demandeurs d'emploi", remote: "Télétravail et travail hybride", tech: "Informatique et tech", admin: "Administratif et bureau", service: "Service client et vente", managers: "Managers et chefs d'équipe" },
@@ -1178,7 +1178,7 @@ function renderContent() {
   root.appendChild(section(u.h.after, say(L.after)));
   if (IMAGE_GROUPS[state.track]) root.appendChild(imagesSection());
   root.appendChild(section(u.h.rules, items(u.rules.concat(A.rule ? [A.rule] : []), true), "rules"));
-  root.appendChild(el("p", { class: "foot" }, u.footer));
+  if (u.footer) root.appendChild(el("p", { class: "foot" }, u.footer));
 }
 
 function renderControls() {
