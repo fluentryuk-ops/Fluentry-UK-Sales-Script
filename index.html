@@ -33,7 +33,9 @@ header p{margin:0; opacity:.85; font-size:.95rem}
   font:inherit; font-weight:600; cursor:pointer;
 }
 .seg.stack{flex-direction:column}
-.seg.stack button{text-align:start}
+.seg.stack button{text-align:start; display:flex; align-items:center; gap:14px; padding:8px 12px}
+.tthumb{width:64px; height:64px; border-radius:10px; object-fit:cover; flex:none; border:1px solid var(--line)}
+.flag{font-size:1.15em}
 .seg.pills button{flex:0 1 auto; padding:8px 14px; border-radius:999px; font-size:.92rem}
 .seg button[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
 .fields{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
@@ -113,6 +115,7 @@ const CONFIG = {
   docBase: "docs/"
 };
 
+const FLAGS = { en: "\uD83C\uDDEC\uD83C\uDDE7", ar: "\uD83C\uDDEA\uD83C\uDDEC", es: "\uD83C\uDDEA\uD83C\uDDF8", fr: "\uD83C\uDDEB\uD83C\uDDF7" };
 const LANGS = [
   { code: "en", label: "English" },
   { code: "ar", label: "العربية" },
@@ -1241,13 +1244,13 @@ function renderControls() {
   box.textContent = "";
 
   const langSeg = el("div", { class: "seg" }, LANGS.map(function (l) {
-    const b = el("button", { type: "button", "aria-pressed": String(l.code === state.lang), lang: l.code }, l.label);
+    const b = el("button", { type: "button", "aria-pressed": String(l.code === state.lang), lang: l.code }, el("span", { class: "flag", "aria-hidden": "true" }, FLAGS[l.code] + " "), l.label);
     b.addEventListener("click", function () { state.lang = l.code; save("fl_lang", l.code); applyLang(); });
     return b;
   }));
 
   const trackSeg = el("div", { class: "seg stack" }, TRACK_KEYS.map(function (k) {
-    const b = el("button", { type: "button", "aria-pressed": String(k === state.track), "data-track": k }, u.tracks[k]);
+    const b = el("button", { type: "button", "aria-pressed": String(k === state.track), "data-track": k }, el("img", { class: "tthumb", src: CONFIG.imageBase + "tracks/" + k + ".jpg", alt: "", loading: "lazy" }), el("span", null, u.tracks[k]));
     b.addEventListener("click", function () { state.track = k; save("fl_track", k); renderControls(); renderContent(); });
     return b;
   }));
